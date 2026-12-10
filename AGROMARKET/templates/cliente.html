@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroMarket - Tienda</title>
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#f2f6f3; color:#1c2b22; }
+  header { background:linear-gradient(120deg,#176b45,#3fae6f); color:#fff; padding:28px 24px; }
+  header h1 { margin:0 0 12px; }
+  header a { color:#fff; text-decoration:none; padding:8px 16px; border:1px solid #fff; border-radius:20px; margin-right:6px; display:inline-block; }
+  main { max-width:900px; margin:auto; padding:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .caja { background:#fff; border-radius:12px; padding:18px; box-shadow:0 2px 10px #0001; margin-bottom:16px; }
+  .precio { font-size:1.8rem; color:#176b45; font-weight:700; }
+  input,button { box-sizing:border-box; width:100%; padding:9px; margin-top:6px; border:1px solid #c5d3ca; border-radius:7px; font:inherit; }
+  button { background:#176b45; color:#fff; border:0; cursor:pointer; }
+  button:disabled { background:#999; }
+  .ok { background:#dff5e6; } .error { background:#fde3e3; color:#8c1f1f; }
+</style>
+</head>
+<body>
+    <header>
+    <h1>🌱 AgroMarket</h1>
+        <a href="/">⬅ Inicio</a>
+</header>
+</header>
+<header><h1>🛒 Tienda AgroMarket</h1></header>
+<main>
+  {% if msg %}<div class="caja {{ estado }}">{{ msg }}</div>{% endif %}
+  <div class="grid">
+    {% for p in productos %}
+    <form class="caja" method="post">
+      {% csrf_token %}
+      <h2>{{ p.nombre }}</h2>
+      <div class="precio">${{ p.precio }}</div>
+      <p>Disponibles: {{ p.stock }}</p>
+      <input type="hidden" name="producto" value="{{ p.id }}">
+      <input name="nombre" placeholder="Tu nombre" maxlength="50" required>
+      <input name="correo" type="email" placeholder="Tu correo" maxlength="80" required>
+      <input name="cantidad" type="number" min="1" max="{{ p.stock|stringformat:'d' }}" placeholder="Cantidad" required>
+      <button {% if p.stock == 0 %}disabled{% endif %}>Pedir</button>
+    </form>
+    {% endfor %}
+  </div>
+</main>
+</body>
+</html>
